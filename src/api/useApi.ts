@@ -18,13 +18,8 @@ export function useApi<T>(endpoint: string) {
           headers["Authorization"] = `Bearer ${token}`;
         }
 
-        // ReqRes asks for an API key header
-        if (import.meta.env.VITE_API_KEY) {
-          headers["x-api-key"] = import.meta.env.VITE_API_KEY;
-        }
-
         const response = await fetch(
-          `${import.meta.env.VITE_API_URL}${endpoint}`,
+          `${import.meta.env.VITE_DATA_URL}${endpoint}`,
           { headers }
         );
 
@@ -34,7 +29,7 @@ export function useApi<T>(endpoint: string) {
 
         const result = await response.json();
 
-        // ReqRes wraps the list in a "data" field, other APIs send the array directly
+        // some APIs wrap the list in a "data" field, others send the array directly
         setData(Array.isArray(result) ? result : result.data);
       } catch {
         setError("Unable to load data.");
